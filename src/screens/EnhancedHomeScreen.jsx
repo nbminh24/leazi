@@ -50,19 +50,19 @@ export default function EnhancedHomeScreen({ user, onStartLesson, onNavigate }) 
             {/* Quick Stats */}
             <div style={styles.quickStats}>
                 <Card onClick={() => onNavigate('profile')} style={styles.statCard}>
-                    <IconBadge icon={Flame} bgColor="#FFE8E8" iconColor="#FF5C5C" size={40} iconSize={24} />
+                    <IconBadge icon={Flame} color="#EF4444" size={40} iconSize={24} />
                     <Text variant="lg" weight="bold">{user.streak}</Text>
                     <Text variant="caption" color="textMuted">Day Streak</Text>
                 </Card>
 
                 <Card onClick={() => onNavigate('leaderboard')} style={styles.statCard}>
-                    <IconBadge icon={Trophy} bgColor="#FFF8E1" iconColor="#FFC100" size={40} iconSize={24} />
+                    <IconBadge icon={Trophy} color="#EAB308" size={40} iconSize={24} />
                     <Text variant="lg" weight="bold">#{user.leaguePosition}</Text>
                     <Text variant="caption" color="textMuted">{user.league.toUpperCase()} League</Text>
                 </Card>
 
                 <Card style={styles.statCard}>
-                    <IconBadge icon={CheckCircle} bgColor="#E8F5E9" iconColor="#4CAF50" size={40} iconSize={24} />
+                    <IconBadge icon={CheckCircle} color="#10B981" size={40} iconSize={24} />
                     <Text variant="lg" weight="bold">{user.dailyProgress}/{user.dailyGoal}</Text>
                     <Text variant="caption" color="textMuted">Daily Goal</Text>
                 </Card>

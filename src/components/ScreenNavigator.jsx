@@ -6,12 +6,16 @@ export default function ScreenNavigator({ currentScreen, onNavigate }) {
     const screens = [
         { id: 'welcome', name: 'Welcome', emoji: '👋' },
         { id: 'goal', name: 'Goal', emoji: '🎯' },
+        { id: 'home', name: 'Home', emoji: '🏠' },
         { id: 'path', name: 'Path', emoji: '🗺️' },
+        { id: 'conquest', name: 'Journey', emoji: '🏔️' },
         { id: 'learning', name: 'Learn', emoji: '📚' },
+        { id: 'complete', name: 'Complete', emoji: '🎉' },
         { id: 'practice', name: 'Practice', emoji: '🔄' },
         { id: 'chat', name: 'Chat', emoji: '💬' },
         { id: 'shop', name: 'Shop', emoji: '💎' },
         { id: 'leaderboard', name: 'League', emoji: '🏆' },
+        { id: 'profile', name: 'Profile', emoji: '👤' },
     ]
 
     return (

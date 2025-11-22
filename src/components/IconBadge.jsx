@@ -1,10 +1,9 @@
 import React from 'react'
 
-// IconBadge component - Phosphor style với background tròn
+// IconBadge component - Filled Phosphor icons với màu tươi
 export default function IconBadge({
     icon: IconComponent,
-    bgColor = '#E8F0FF',
-    iconColor = '#4B7BFF',
+    color = '#4B7BFF', // Main vibrant color for filled icon
     size = 32,
     iconSize = 20,
     shape = 'circle' // 'circle' or 'square'
@@ -14,12 +13,12 @@ export default function IconBadge({
             width: size,
             height: size,
             borderRadius: shape === 'circle' ? '50%' : '8px',
-            background: bgColor,
+            background: 'transparent',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
         }}>
-            <IconComponent size={iconSize} color={iconColor} weight="regular" />
+            <IconComponent size={iconSize} color={color} weight="fill" />
         </div>
     )
 }

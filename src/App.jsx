@@ -3,7 +3,10 @@ import MobileFrame from './components/MobileFrame'
 import ScreenNavigator from './components/ScreenNavigator'
 import WelcomeScreen from './screens/WelcomeScreen'
 import GoalSettingScreen from './screens/GoalSettingScreen'
+import TodayChallengeScreen from './screens/TodayChallengeScreen'
 import EnhancedHomeScreen from './screens/EnhancedHomeScreen'
+import DailyProgressPath from './screens/DailyProgressPath'
+import ConquestTimelinePath from './screens/ConquestTimelinePath'
 import LessonPathScreen from './screens/LessonPathScreen'
 import EnhancedLearningScreen from './screens/EnhancedLearningScreen'
 import LessonCompleteScreen from './screens/LessonCompleteScreen'
@@ -45,7 +48,7 @@ class ErrorBoundary extends React.Component {
 }
 
 function App() {
-    const [currentScreen, setCurrentScreen] = useState('welcome')
+    const [currentScreen, setCurrentScreen] = useState('home')
     const [user, setUser] = useState(initialUserState)
     const [currentLesson, setCurrentLesson] = useState(null)
     const [lessonResults, setLessonResults] = useState(null)
@@ -109,16 +112,33 @@ function App() {
                     <GoalSettingScreen
                         onSetGoal={(goal) => {
                             setUser(prev => ({ ...prev, dailyGoal: goal }))
-                            setCurrentScreen('path')
+                            setCurrentScreen('home')
                         }}
-                        onSkip={() => setCurrentScreen('path')}
+                        onSkip={() => setCurrentScreen('home')}
                     />
                 )
 
             case 'home':
+                return (
+                    <TodayChallengeScreen
+                        user={user}
+                        onSelectLesson={handleStartLesson}
+                        onNavigate={setCurrentScreen}
+                    />
+                )
+
             case 'path':
                 return (
-                    <LessonPathScreen
+                    <DailyProgressPath
+                        user={user}
+                        onSelectLesson={handleStartLesson}
+                        onNavigate={setCurrentScreen}
+                    />
+                )
+
+            case 'conquest':
+                return (
+                    <ConquestTimelinePath
                         user={user}
                         onSelectLesson={handleStartLesson}
                         onNavigate={setCurrentScreen}
@@ -140,7 +160,13 @@ function App() {
                 return (
                     <LessonCompleteScreen
                         onContinue={() => setCurrentScreen('path')}
-                        stats={lessonResults}
+                        stats={lessonResults || {
+                            correctAnswers: 8,
+                            totalQuestions: 10,
+                            wordsLearned: 10,
+                            timeSpent: 120,
+                            xpEarned: 50
+                        }}
                     />
                 )
 

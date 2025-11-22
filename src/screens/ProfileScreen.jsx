@@ -8,18 +8,18 @@ import IconBadge from '../components/IconBadge'
 
 export default function ProfileScreen({ user, onBack }) {
     const stats = [
-        { label: 'Total XP', value: user.totalXP.toLocaleString(), icon: Lightning, bgColor: '#FFF8E1', iconColor: '#FFC100' },
-        { label: 'Lessons Done', value: user.lessonsCompleted, icon: BookOpen, bgColor: '#E8F0FF', iconColor: '#4B7BFF' },
-        { label: 'Words Learned', value: user.wordsLearned, icon: Note, bgColor: '#FFE8F0', iconColor: '#FF5C8D' },
-        { label: 'Current Streak', value: `${user.streak} days`, icon: Flame, bgColor: '#FFE8E8', iconColor: '#FF5C5C' },
-        { label: 'Longest Streak', value: `${user.longestStreak} days`, icon: Crown, bgColor: '#FFF8E1', iconColor: '#FFB800' },
-        { label: 'Time Spent', value: `${Math.floor(user.totalTimeSpent / 60)}h ${user.totalTimeSpent % 60}m`, icon: Clock, bgColor: '#F3F4F6', iconColor: '#6B7280' },
-        { label: 'Perfect Lessons', value: user.perfectLessons, icon: Star, bgColor: '#FFF8E1', iconColor: '#FFD740' },
-        { label: 'Accuracy', value: `${user.averageAccuracy}%`, icon: Target, bgColor: '#E8F5E9', iconColor: '#4CAF50' },
-        { label: 'Practice Sessions', value: user.practiceSessionsCompleted, icon: Repeat, bgColor: '#E8F0FF', iconColor: '#7DA3FF' },
-        { label: 'Quests Done', value: user.questsCompleted, icon: Sparkle, bgColor: '#FFE8F0', iconColor: '#FF8FAC' },
-        { label: 'Gems Earned', value: user.gems, icon: DiamondsFour, bgColor: '#E8F0FF', iconColor: '#4B7BFF' },
-        { label: 'Days Active', value: Math.floor((Date.now() - new Date(user.joinedDate)) / 86400000), icon: CalendarBlank, bgColor: '#F3F4F6', iconColor: '#6B7280' },
+        { label: 'Total XP', value: user.totalXP.toLocaleString(), icon: Lightning, color: '#EAB308' },
+        { label: 'Lessons Done', value: user.lessonsCompleted, icon: BookOpen, color: '#3B82F6' },
+        { label: 'Words Learned', value: user.wordsLearned, icon: Note, color: '#EC4899' },
+        { label: 'Current Streak', value: `${user.streak} days`, icon: Flame, color: '#EF4444' },
+        { label: 'Longest Streak', value: `${user.longestStreak} days`, icon: Crown, color: '#F59E0B' },
+        { label: 'Time Spent', value: `${Math.floor(user.totalTimeSpent / 60)}h ${user.totalTimeSpent % 60}m`, icon: Clock, color: '#6B7280' },
+        { label: 'Perfect Lessons', value: user.perfectLessons, icon: Star, color: '#FBBF24' },
+        { label: 'Accuracy', value: `${user.averageAccuracy}%`, icon: Target, color: '#10B981' },
+        { label: 'Practice Sessions', value: user.practiceSessionsCompleted, icon: Repeat, color: '#8B5CF6' },
+        { label: 'Quests Done', value: user.questsCompleted, icon: Sparkle, color: '#F472B6' },
+        { label: 'Gems Earned', value: user.gems, icon: DiamondsFour, color: '#06B6D4' },
+        { label: 'Days Active', value: Math.floor((Date.now() - new Date(user.joinedDate)) / 86400000), icon: CalendarBlank, color: '#64748B' },
     ]
 
     return (
@@ -63,8 +63,7 @@ export default function ProfileScreen({ user, onBack }) {
                         <Card key={index} style={styles.statCard}>
                             <IconBadge
                                 icon={stat.icon}
-                                bgColor={stat.bgColor}
-                                iconColor={stat.iconColor}
+                                color={stat.color}
                                 size={36}
                                 iconSize={20}
                             />

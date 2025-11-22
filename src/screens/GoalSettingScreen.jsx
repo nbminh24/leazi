@@ -7,10 +7,10 @@ import Button from '../components/Button'
 import IconBadge from '../components/IconBadge'
 
 const GOAL_OPTIONS = [
-    { value: 20, label: 'Casual', desc: '3-5 min/day', icon: Coffee, bgColor: '#FFF4E6', iconColor: '#D97706' },
-    { value: 50, label: 'Regular', desc: '5-10 min/day', icon: BookOpen, bgColor: '#E8F0FF', iconColor: '#4B7BFF' },
-    { value: 100, label: 'Serious', desc: '10-15 min/day', icon: Flame, bgColor: '#FFE8F0', iconColor: '#FF5C8D' },
-    { value: 150, label: 'Intense', desc: '15-20 min/day', icon: Lightning, bgColor: '#FFF8E1', iconColor: '#FFC100' },
+    { value: 20, label: 'Casual', desc: '3-5 min/day', icon: Coffee, color: '#F97316' },
+    { value: 50, label: 'Regular', desc: '5-10 min/day', icon: BookOpen, color: '#3B82F6' },
+    { value: 100, label: 'Serious', desc: '10-15 min/day', icon: Flame, color: '#EF4444' },
+    { value: 150, label: 'Intense', desc: '15-20 min/day', icon: Lightning, color: '#EAB308' },
 ]
 
 export default function GoalSettingScreen({ onSetGoal, onSkip }) {
@@ -55,8 +55,7 @@ export default function GoalSettingScreen({ onSetGoal, onSkip }) {
                     >
                         <IconBadge
                             icon={option.icon}
-                            bgColor={option.bgColor}
-                            iconColor={option.iconColor}
+                            color={option.color}
                             size={48}
                             iconSize={28}
                         />

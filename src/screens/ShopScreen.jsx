@@ -1,9 +1,26 @@
 import React from 'react'
+import { DiamondsFour, Heart, Snowflake, Lightning, Smiley, Sunglasses } from 'phosphor-react'
 import theme from '../theme'
 import Text from '../components/Text'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import { shopItems } from '../data/userData'
+
+const ICON_MAP = {
+    '❤️': Heart,
+    '🧊': Snowflake,
+    '⚡': Lightning,
+    '🐻': Smiley,
+    '😎': Sunglasses,
+}
+
+const ICON_COLORS = {
+    '❤️': '#EF4444',
+    '🧊': '#06B6D4',
+    '⚡': '#EAB308',
+    '🐻': '#F97316',
+    '😎': '#8B5CF6',
+}
 
 export default function ShopScreen({ user, onBuy, onBack }) {
     return (
@@ -13,7 +30,7 @@ export default function ShopScreen({ user, onBuy, onBack }) {
                 <button onClick={onBack} style={styles.backButton}>←</button>
                 <Text variant="title" weight="bold">Shop</Text>
                 <div style={styles.gems}>
-                    <span style={styles.gemIcon}>💎</span>
+                    <DiamondsFour size={20} color={theme.colors.primary} weight="fill" />
                     <Text variant="body" weight="bold">{user.gems}</Text>
                 </div>
             </div>
@@ -24,45 +41,63 @@ export default function ShopScreen({ user, onBuy, onBack }) {
                     Power-ups
                 </Text>
 
-                {shopItems.filter(item => item.type === 'consumable').map(item => (
-                    <Card key={item.id} style={styles.itemCard}>
-                        <div style={styles.itemIcon}>{item.icon}</div>
-                        <div style={styles.itemInfo}>
-                            <Text variant="body" weight="semibold">{item.name}</Text>
-                            <Text variant="caption" color="textMuted">{item.description}</Text>
-                        </div>
-                        <Button
-                            variant="primary"
-                            size="small"
-                            onClick={() => onBuy(item.id)}
-                            disabled={user.gems < item.price}
-                        >
-                            💎 {item.price}
-                        </Button>
-                    </Card>
-                ))}
+                {shopItems.filter(item => item.type === 'consumable').map(item => {
+                    const IconComponent = ICON_MAP[item.icon]
+                    const iconColor = ICON_COLORS[item.icon]
+                    return (
+                        <Card key={item.id} style={styles.itemCard}>
+                            <div style={styles.itemIcon}>
+                                {IconComponent && <IconComponent size={32} color={iconColor} weight="fill" />}
+                            </div>
+                            <div style={styles.itemInfo}>
+                                <Text variant="body" weight="semibold">{item.name}</Text>
+                                <Text variant="caption" color="textMuted">{item.description}</Text>
+                            </div>
+                            <Button
+                                variant="primary"
+                                size="small"
+                                onClick={() => onBuy(item.id)}
+                                disabled={user.gems < item.price}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                                    <DiamondsFour size={14} weight="fill" />
+                                    {item.price}
+                                </div>
+                            </Button>
+                        </Card>
+                    )
+                })}
 
                 <Text variant="body" weight="semibold" style={{ marginTop: 24, marginBottom: 16 }}>
                     Outfits
                 </Text>
 
-                {shopItems.filter(item => item.type === 'outfit').map(item => (
-                    <Card key={item.id} style={styles.itemCard}>
-                        <div style={styles.itemIcon}>{item.icon}</div>
-                        <div style={styles.itemInfo}>
-                            <Text variant="body" weight="semibold">{item.name}</Text>
-                            <Text variant="caption" color="textMuted">{item.description}</Text>
-                        </div>
-                        <Button
-                            variant="primary"
-                            size="small"
-                            onClick={() => onBuy(item.id)}
-                            disabled={user.gems < item.price}
-                        >
-                            💎 {item.price}
-                        </Button>
-                    </Card>
-                ))}
+                {shopItems.filter(item => item.type === 'outfit').map(item => {
+                    const IconComponent = ICON_MAP[item.icon]
+                    const iconColor = ICON_COLORS[item.icon]
+                    return (
+                        <Card key={item.id} style={styles.itemCard}>
+                            <div style={styles.itemIcon}>
+                                {IconComponent && <IconComponent size={32} color={iconColor} weight="fill" />}
+                            </div>
+                            <div style={styles.itemInfo}>
+                                <Text variant="body" weight="semibold">{item.name}</Text>
+                                <Text variant="caption" color="textMuted">{item.description}</Text>
+                            </div>
+                            <Button
+                                variant="primary"
+                                size="small"
+                                onClick={() => onBuy(item.id)}
+                                disabled={user.gems < item.price}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                                    <DiamondsFour size={14} weight="fill" />
+                                    {item.price}
+                                </div>
+                            </Button>
+                        </Card>
+                    )
+                })}
             </div>
         </div>
     )

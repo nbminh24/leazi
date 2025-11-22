@@ -65,7 +65,7 @@ function PracticeModeSelection({ onSelectMode, onBack }) {
             {/* Mode Cards */}
             <div style={styles.content}>
                 <Card onClick={() => onSelectMode('recent')} style={styles.modeCard}>
-                    <IconBadge icon={Repeat} bgColor="#E8F0FF" iconColor="#4B7BFF" size={48} iconSize={26} />
+                    <IconBadge icon={Repeat} color="#3B82F6" size={48} iconSize={26} />
                     <div style={styles.modeInfo}>
                         <Text variant="lg" weight="bold">Recent Words</Text>
                         <Text variant="caption" color="textMuted" style={{ marginTop: 4 }}>
@@ -76,7 +76,7 @@ function PracticeModeSelection({ onSelectMode, onBack }) {
                 </Card>
 
                 <Card onClick={() => onSelectMode('weak')} style={styles.modeCard}>
-                    <IconBadge icon={WarningCircle} bgColor="#FFE8F0" iconColor="#FF5C8D" size={48} iconSize={26} />
+                    <IconBadge icon={WarningCircle} color="#EF4444" size={48} iconSize={26} />
                     <div style={styles.modeInfo}>
                         <Text variant="lg" weight="bold">Weak Words</Text>
                         <Text variant="caption" color="textMuted" style={{ marginTop: 4 }}>
@@ -87,7 +87,7 @@ function PracticeModeSelection({ onSelectMode, onBack }) {
                 </Card>
 
                 <Card style={{ ...styles.modeCard, opacity: 0.6 }}>
-                    <IconBadge icon={Clock} bgColor="#F3F4F6" iconColor="#9CA3AF" size={48} iconSize={26} />
+                    <IconBadge icon={Clock} color="#9CA3AF" size={48} iconSize={26} />
                     <div style={styles.modeInfo}>
                         <Text variant="lg" weight="bold">Quick Review</Text>
                         <Text variant="caption" color="textMuted" style={{ marginTop: 4 }}>
