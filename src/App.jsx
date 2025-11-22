@@ -14,7 +14,7 @@ import PracticeScreen from './screens/PracticeScreen'
 import ChatScreen from './screens/ChatScreen'
 import ShopScreen from './screens/ShopScreen'
 import LeaderboardScreen from './screens/LeaderboardScreen'
-import ProfileScreen from './screens/ProfileScreen'
+import EnhancedProfileScreen from './screens/EnhancedProfileScreen'
 import TestScreen from './screens/TestScreen'
 import { initialUserState, calculateXP } from './data/userData'
 import { generateQuestions } from './data/learningData'
@@ -183,7 +183,7 @@ function App() {
                 return <LeaderboardScreen onBack={() => setCurrentScreen('path')} />
 
             case 'profile':
-                return <ProfileScreen user={user} onBack={() => setCurrentScreen('path')} />
+                return <EnhancedProfileScreen user={user} onBack={() => setCurrentScreen('path')} />
 
             case 'practice':
                 return (
